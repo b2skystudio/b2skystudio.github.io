@@ -55,8 +55,8 @@
   <h1>Bounce<span>way</span></h1>
 
   <div id="ok">
-    <p class="lead" data-lang="tr">Bir arkadaşın sana kendi yaptığı bir bölümü gönderdi. Çözebilecek misin?</p>
-    <p class="lead" data-lang="en">A friend sent you a level they made. Can you solve it?</p>
+    <p class="lead" data-lang="tr"><span class="sk">Bir arkadaşın sana kendi yaptığı bir bölümü gönderdi.</span><span class="bw" hidden>Toplulukta paylaşılan bir bölüm.</span> Çözebilecek misin?</p>
+    <p class="lead" data-lang="en"><span class="sk">A friend sent you a level they made.</span><span class="bw" hidden>A level shared in the community.</span> Can you solve it?</p>
     <div class="card">
       <p class="code" id="code"></p>
       <a class="btn play" id="play" href="#"><span data-lang="tr">▶ Oyunda aç</span><span data-lang="en">▶ Open in the game</span></a>
@@ -98,12 +98,17 @@
   // The level code travels in the link after "#"; it never reaches the server.
   let raw = location.hash.slice(1);
   try { raw = decodeURIComponent(raw); } catch (e) {}
-  const m = raw.match(/SK[12]-[A-Za-z0-9_-]{8,}/);
+  // a level code (SK1-/SK2-...) or a community code (BW- and 6 letters, as in the game)
+  const m = raw.match(/SK[12]-[A-Za-z0-9_-]{8,}/) || raw.toUpperCase().match(/BW-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}(?![A-Z0-9])/);
   if (!m) {
     document.getElementById('ok').hidden = true;
     document.getElementById('none').hidden = false;
   } else {
     const code = m[0];
+    if (code.startsWith('BW-')) {
+      document.querySelectorAll('.sk').forEach(e => { e.hidden = true; });
+      document.querySelectorAll('.bw').forEach(e => { e.hidden = false; });
+    }
     document.getElementById('code').textContent = code;
     document.getElementById('play').href = 'bounceway://oyna#' + code;
     document.getElementById('copy').addEventListener('click', async () => {
