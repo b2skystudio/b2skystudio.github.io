@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounceway – Bölüm / Level</title>
+<meta name="description" content="Bir arkadaşın sana bir Bounceway bölümü gönderdi / A friend sent you a Bounceway level">
+<meta property="og:title" content="Bounceway: Trick Shots">
+<meta property="og:description" content="Bir arkadaşın sana bir bölüm gönderdi. Çözebilecek misin? / A friend sent you a level. Can you solve it?">
+<style>
+  :root { --ink: #1d2236; --muted: #66708a; --accent: #ff7a1a; --accent2: #e0503c; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); line-height: 1.5;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #ffd9a8 0%, #fff0dd 40%, #fff8f0 100%);
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 48px 20px 32px; text-align: center; }
+  .lang { position: absolute; top: 14px; right: 16px; }
+  .lang button { border: 1px solid rgba(29,34,54,.2); background: rgba(255,255,255,.7); color: var(--ink); border-radius: 8px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+  .lang button.on { background: var(--ink); color: #fff; }
+  .icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 8px 24px rgba(224,80,60,.25); }
+  h1 { font-size: 34px; margin: 14px 0 0; letter-spacing: -0.5px; }
+  h1 span { color: var(--accent2); }
+  .lead { color: var(--muted); font-size: 18px; margin: 6px 0 24px; }
+  .card { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 6px 24px rgba(29,34,54,.08); }
+  .code {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; word-break: break-all;
+    background: #f6f1ea; border-radius: 12px; padding: 12px; margin: 0 0 14px; user-select: all; -webkit-user-select: all;
+  }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px; margin-top: 10px;
+    font-size: 18px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center;
+  }
+  .play { background: linear-gradient(90deg, #ffb02e, var(--accent2)); color: #fff; }
+  .copy { background: #1d2236; color: #fff; }
+  .steps { text-align: left; color: var(--muted); margin: 18px 0 0; padding-left: 22px; }
+  .steps li { margin: 6px 0; }
+  .stores { margin-top: 18px; color: var(--muted); font-weight: 700; }
+  .bad { color: var(--accent2); font-weight: 700; }
+  footer { margin-top: 32px; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--ink); }
+  [data-lang] { display: none; }
+  html[lang="tr"] [data-lang="tr"], html[lang="en"] [data-lang="en"] { display: revert; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="lang">
+  <button type="button" data-set="tr">TR</button>
+  <button type="button" data-set="en">EN</button>
+</div>
+<div class="wrap">
+  <img class="icon" src="icon.svg" alt="Bounceway">
+  <h1>Bounce<span>way</span></h1>
+
+  <div id="ok">
+    <p class="lead" data-lang="tr">Bir arkadaşın sana kendi yaptığı bir bölümü gönderdi. Çözebilecek misin?</p>
+    <p class="lead" data-lang="en">A friend sent you a level they made. Can you solve it?</p>
+    <div class="card">
+      <p class="code" id="code"></p>
+      <a class="btn play" id="play" href="#"><span data-lang="tr">▶ Oyunda aç</span><span data-lang="en">▶ Open in the game</span></a>
+      <button class="btn copy" id="copy" type="button">
+        <span id="copyTr" data-lang="tr">Kodu kopyala</span><span id="copyEn" data-lang="en">Copy the code</span>
+      </button>
+      <ol class="steps" data-lang="tr">
+        <li>Oyun yüklüyse <b>Oyunda aç</b>’a dokun.</li>
+        <li>Açılmazsa kodu kopyala, oyunda <b>🔑 Kod ile aç</b>’a yapıştır.</li>
+      </ol>
+      <ol class="steps" data-lang="en">
+        <li>If you have the game, tap <b>Open in the game</b>.</li>
+        <li>If it does not open, copy the code and paste it into <b>🔑 Open with code</b> in the game.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="none" hidden>
+    <p class="lead bad" data-lang="tr">Bu bağlantıda bölüm kodu yok ya da kod eksik kopyalanmış.</p>
+    <p class="lead bad" data-lang="en">This link has no level code, or the code was cut off.</p>
+  </div>
+
+  <p class="stores" data-lang="tr">Bounceway çok yakında App Store ve Google Play’de.</p>
+  <p class="stores" data-lang="en">Bounceway is coming soon to the App Store and Google Play.</p>
+
+  <footer>
+    <a href="../">B2Sky Studio</a> ·
+    <a href="privacy-policy.html" data-lang="tr">Gizlilik politikası</a><a href="privacy-policy.html#en" data-lang="en">Privacy policy</a>
+  </footer>
+</div>
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  setLang((navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+
+  // The level code travels in the link after "#"; it never reaches the server.
+  let raw = location.hash.slice(1);
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  const m = raw.match(/SK[12]-[A-Za-z0-9_-]{8,}/);
+  if (!m) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('none').hidden = false;
+  } else {
+    const code = m[0];
+    document.getElementById('code').textContent = code;
+    document.getElementById('play').href = 'bounceway://oyna#' + code;
+    document.getElementById('copy').addEventListener('click', async () => {
+      let done = false;
+      try { await navigator.clipboard.writeText(code); done = true; } catch (e) {}
+      if (!done) { // older browsers: select the text and copy it
+        const r = document.createRange(); r.selectNodeContents(document.getElementById('code'));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { done = document.execCommand('copy'); } catch (e) {}
+      }
+      document.getElementById('copyTr').textContent = done ? '✓ Kopyalandı' : 'Kodu seç ve kopyala';
+      document.getElementById('copyEn').textContent = done ? '✓ Copied' : 'Select the code and copy it';
+    });
+  }
+</script>
+</body>
+</html>
